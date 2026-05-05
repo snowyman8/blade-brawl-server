@@ -78,6 +78,11 @@ io.on('connection', (socket) => {
     io.to(myCode).emit('start', data);
   });
 
+  // Game over — broadcast to entire room
+  socket.on('end', (data) => {
+    io.to(myCode).emit('end', data);
+  });
+
   socket.on('disconnect', () => {
     if (!myCode) return;
     const room = rooms.get(myCode);
